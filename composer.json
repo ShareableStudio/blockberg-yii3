@@ -1,0 +1,54 @@
+{
+    "name": "blockberg/yii3",
+    "description": "Gutenberg block editor for Yii3: input widget, asset, media upload action and rendering.",
+    "type": "library",
+    "homepage": "https://blockberg.dev",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Yang",
+            "email": "yang@shareable.studio"
+        }
+    ],
+    "keywords": [
+        "yii3",
+        "gutenberg",
+        "block-editor",
+        "widget"
+    ],
+    "require": {
+        "php": ">=8.4.1 <8.7",
+        "blockberg/core": "^1.0.0",
+        "psr/http-factory": "^1.1",
+        "psr/http-message": "^2.0",
+        "psr/http-server-handler": "^1.0",
+        "psr/log": "^3.0",
+        "yiisoft/aliases": "^3.1",
+        "yiisoft/assets": "^5.1",
+        "yiisoft/csrf": "^2.2",
+        "yiisoft/files": "^2.1",
+        "yiisoft/html": "^4.3",
+        "yiisoft/router": "^4.0",
+        "yiisoft/widget": "^2.2"
+    },
+    "autoload": {
+        "psr-4": {
+            "Blockberg\\Yii3\\": "src/"
+        }
+    },
+    "extra": {
+        "config-plugin-options": {
+            "source-directory": "config"
+        },
+        "config-plugin": {
+            "params": "params.php",
+            "di": "di.php",
+            "routes": "routes.php"
+        }
+    },
+    "support": {
+        "issues": "https://github.com/ShareableStudio/blockberg/issues",
+        "source": "https://github.com/ShareableStudio/blockberg/tree/v1.0.0/packages/yii3",
+        "docs": "https://github.com/ShareableStudio/blockberg/tree/v1.0.0/docs"
+    }
+}
