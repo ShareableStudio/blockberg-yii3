@@ -12,6 +12,7 @@
 declare(strict_types=1);
 
 use Blockberg\Core\Media\MediaLimits;
+use Blockberg\Yii3\Action\DenyUploads;
 use Yiisoft\Csrf\CsrfTokenMiddleware;
 
 // Blockberg for Yii3. Override any key in the app's params: ['blockberg/yii3' => ['media' => [...]]].
@@ -21,13 +22,14 @@ use Yiisoft\Csrf\CsrfTokenMiddleware;
 return [
     'blockberg/yii3' => [
         // The media upload endpoint: POST {prefix}/media, route name "blockberg/media". The middlewares run before
-        // the upload, in key order: CSRF by default (the editor sends the X-CSRF-Token header). Add the app's
-        // authentication middleware under its own key so only logged-in users can upload, e.g.
+        // the upload, in key order: first CSRF (the editor sends the X-CSRF-Token header), then "auth", which refuses
+        // everybody until the app puts its authentication middleware there, e.g.
         // 'middlewares' => ['auth' => Authentication::class].
         'route' => [
             'prefix' => '/blockberg',
             'middlewares' => [
                 'csrf' => CsrfTokenMiddleware::class,
+                'auth' => DenyUploads::class,
             ],
         ],
 

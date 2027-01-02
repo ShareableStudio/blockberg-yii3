@@ -83,11 +83,11 @@ The editor sends files to `POST /blockberg/media` (route `blockberg/media`). The
 then the action validates the file with Blockberg's core validator (type, size, image dimensions) and stores it in
 `media.directory` (default `@public/uploads/blockberg`) at `{year}/{month}/{hash}.{ext}`, served at `media.url`.
 It answers the stored item as JSON, or `{"error": "…"}` with 422 or 500. Storage failures are logged. What is left to your
-app: [docs/upload-safety.md](https://github.com/ShareableStudio/blockberg/blob/v1.3.0/docs/upload-safety.md).
+app: [docs/upload-safety.md](https://github.com/ShareableStudio/blockberg/blob/v1.3.1/docs/upload-safety.md).
 
-**Add your authentication middleware.** Yii3 has no built-in login, so the route only checks CSRF by default:
-anyone with a session could upload. Add the middleware that protects your admin pages, for example with
-`yiisoft/user` and `yiisoft/auth`:
+**Add your authentication middleware.** Yii3 has no built-in login, so the route refuses every upload with 403 until you
+say who may upload. Put the middleware that protects your admin pages under `auth`, for example with `yiisoft/user` and
+`yiisoft/auth`:
 
 ```php
 // config/common/params.php
@@ -98,9 +98,10 @@ anyone with a session could upload. Add the middleware that protects your admin 
 ],
 ```
 
-`middlewares` is a map of name => middleware, merged with the default `['csrf' => CsrfTokenMiddleware::class]`:
-the route runs `csrf`, then `auth`. Set a key to `null` to switch a default off, or to another class to replace
-it. (It is a map because `yiisoft/config` appends list items, so a list could only grow.)
+`middlewares` is a map of name => middleware, merged with the default
+`['csrf' => CsrfTokenMiddleware::class, 'auth' => DenyUploads::class]`: the route runs `csrf`, then `auth`, then your other
+keys. Another class replaces a default and `null` switches it off. With `'auth' => null` anyone can upload, unless another
+middleware of yours stops them. (It is a map because `yiisoft/config` appends list items, so a list could only grow.)
 
 Answer a guest with JSON, not a redirect: `yiisoft/user`'s `WebAuth` redirects to the login page even for the
 editor's `Accept: application/json` request, so the author only sees a generic upload error when the session has
@@ -118,7 +119,8 @@ Every key of the `blockberg/yii3` params, with its default (`config/params.php` 
 'blockberg/yii3' => [
     'route' => [
         'prefix' => '/blockberg',
-        'middlewares' => ['csrf' => CsrfTokenMiddleware::class], // name => middleware; null switches one off
+        // name => middleware; null switches one off. Put your authentication under 'auth'
+        'middlewares' => ['csrf' => CsrfTokenMiddleware::class, 'auth' => DenyUploads::class],
     ],
     'media' => [
         'directory' => '@public/uploads/blockberg',
@@ -154,14 +156,14 @@ The value is the address of the library; add your prefix if you moved it.
 
 Blocks of your own, for the editor and the page. List their classes under `floes` in the params of `blockberg/yii3`; the
 container makes them. See
-[docs/floes.md](https://github.com/ShareableStudio/blockberg/blob/v1.3.0/docs/floes.md).
+[docs/floes.md](https://github.com/ShareableStudio/blockberg/blob/v1.3.1/docs/floes.md).
 
 ## Output safety
 
 Rendering outputs the saved HTML exactly as stored, like WordPress does for its administrators. That is fine when
 only trusted people write content. If less trusted users can save content, set `sanitizer` to the container id of
 a class implementing `Blockberg\Core\Renderer\SanitizerInterface` (for example one built on HTMLPurifier); it runs
-in `BlockbergContent`. See [docs/output-safety.md](https://github.com/ShareableStudio/blockberg/blob/v1.3.0/docs/output-safety.md).
+in `BlockbergContent`. See [docs/output-safety.md](https://github.com/ShareableStudio/blockberg/blob/v1.3.1/docs/output-safety.md).
 
 ## Example app
 
