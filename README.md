@@ -83,7 +83,7 @@ The editor sends files to `POST /blockberg/media` (route `blockberg/media`). The
 then the action validates the file with Blockberg's core validator (type, size, image dimensions) and stores it in
 `media.directory` (default `@public/uploads/blockberg`) at `{year}/{month}/{hash}.{ext}`, served at `media.url`.
 It answers the stored item as JSON, or `{"error": "…"}` with 422 or 500. Storage failures are logged. What is left to your
-app: [docs/upload-safety.md](https://github.com/ShareableStudio/blockberg/blob/v1.1.0/docs/upload-safety.md).
+app: [docs/upload-safety.md](https://github.com/ShareableStudio/blockberg/blob/v1.2.0/docs/upload-safety.md).
 
 **Add your authentication middleware.** Yii3 has no built-in login, so the route only checks CSRF by default:
 anyone with a session could upload. Add the middleware that protects your admin pages, for example with
@@ -154,14 +154,14 @@ The value is the address of the library; add your prefix if you moved it.
 
 Blocks of your own, for the editor and the page. List their classes under `floes` in the params of `blockberg/yii3`; the
 container makes them. See
-[docs/floes.md](https://github.com/ShareableStudio/blockberg/blob/v1.1.0/docs/floes.md).
+[docs/floes.md](https://github.com/ShareableStudio/blockberg/blob/v1.2.0/docs/floes.md).
 
 ## Output safety
 
 Rendering outputs the saved HTML exactly as stored, like WordPress does for its administrators. That is fine when
 only trusted people write content. If less trusted users can save content, set `sanitizer` to the container id of
 a class implementing `Blockberg\Core\Renderer\SanitizerInterface` (for example one built on HTMLPurifier); it runs
-in `BlockbergContent`. See [docs/output-safety.md](https://github.com/ShareableStudio/blockberg/blob/v1.1.0/docs/output-safety.md).
+in `BlockbergContent`. See [docs/output-safety.md](https://github.com/ShareableStudio/blockberg/blob/v1.2.0/docs/output-safety.md).
 
 ## Example app
 
